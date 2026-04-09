@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vetri Technology Solutions – India's #1 IT Training Institute</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #060c14;
+    --surface: #0d1a2b;
+    --surface2: #112236;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7cfc5e;
+    --text: #e8f4fd;
+    --muted: #8ab0c8;
+    --border: rgba(0,212,255,0.15);
+    --glow: 0 0 40px rgba(0,212,255,0.25);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;z-index:9999;opacity:.4;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+  /* ── NAV ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.1rem 5%;
+    background:rgba(6,12,20,0.85);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+    transition:all .3s;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.7rem;
+    font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;
+    color:var(--text);text-decoration:none;letter-spacing:-.02em;
+  }
+  .logo-badge{
+    width:36px;height:36px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent),#0077ff);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.7rem;font-weight:800;color:#fff;letter-spacing:.05em;
+  }
+  .nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    background:var(--accent);color:#000;
+    padding:.55rem 1.4rem;border-radius:50px;
+    font-size:.85rem;font-weight:700;text-decoration:none;
+    transition:all .25s;box-shadow:0 0 20px rgba(0,212,255,.3);
+  }
+  .nav-cta:hover{background:#fff;transform:translateY(-1px)}
+
+  /* hamburger */
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{
+    display:none;position:fixed;top:70px;left:0;right:0;
+    background:rgba(6,12,20,.97);backdrop-filter:blur(20px);
+    padding:2rem 5%;z-index:99;border-bottom:1px solid var(--border);
+  }
+  .mobile-menu.open{display:flex;flex-direction:column;gap:1.5rem}
+  .mobile-menu a{color:var(--text);text-decoration:none;font-size:1.1rem;font-weight:500}
+  .mobile-menu .nav-cta{text-align:center}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:100vh;
+    display:grid;grid-template-columns:1fr 1fr;align-items:center;
+    padding:8rem 5% 5rem;gap:4rem;position:relative;overflow:hidden;
+  }
+  .hero-bg-circle{
+    position:absolute;
+    border-radius:50%;filter:blur(100px);pointer-events:none;
+  }
+  .hbc1{width:600px;height:600px;background:rgba(0,212,255,.07);top:-100px;right:-150px;}
+  .hbc2{width:400px;height:400px;background:rgba(255,107,53,.05);bottom:0;left:-100px;}
+
+  .hero-label{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);
+    border-radius:50px;padding:.35rem 1rem;
+    font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--accent);
+    margin-bottom:1.5rem;animation:fadeUp .6s ease both;
+  }
+  .hero-label span{width:6px;height:6px;border-radius:50%;background:var(--accent3);display:inline-block;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  h1{
+    font-family:'Syne',sans-serif;font-size:clamp(2.4rem,5vw,4rem);
+    font-weight:800;line-height:1.1;letter-spacing:-.03em;
+    animation:fadeUp .7s .1s ease both;
+  }
+  h1 .accent{
+    background:linear-gradient(90deg,var(--accent),#0077ff);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  h1 .accent2{
+    background:linear-gradient(90deg,var(--accent2),#ff9f6b);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero-sub{
+    color:var(--muted);font-size:1.05rem;max-width:480px;
+    margin:1.2rem 0 2rem;line-height:1.7;animation:fadeUp .7s .2s ease both;
+  }
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .7s .3s ease both}
+  .btn-primary{
+    background:var(--accent);color:#000;
+    padding:.8rem 2rem;border-radius:50px;font-weight:700;
+    text-decoration:none;font-size:.95rem;
+    box-shadow:0 0 30px rgba(0,212,255,.35);transition:all .25s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,212,255,.5)}
+  .btn-secondary{
+    border:1px solid var(--border);color:var(--text);
+    padding:.8rem 2rem;border-radius:50px;font-weight:500;
+    text-decoration:none;font-size:.95rem;transition:all .25s;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* stats strip */
+  .hero-stats{
+    display:flex;gap:2rem;margin-top:3rem;flex-wrap:wrap;
+    animation:fadeUp .7s .4s ease both;
+  }
+  .stat{border-left:2px solid var(--accent);padding-left:1rem}
+  .stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--text)}
+  .stat-label{font-size:.8rem;color:var(--muted);margin-top:.1rem}
+
+  /* hero visual */
+  .hero-visual{position:relative;animation:fadeUp .8s .2s ease both}
+  .hero-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:20px;padding:2rem;position:relative;overflow:hidden;
+  }
+  .hero-card::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(0,212,255,.05),transparent);
+  }
+  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .mini-card{
+    background:var(--surface2);border:1px solid var(--border);
+    border-radius:12px;padding:1.2rem;text-align:center;
+  }
+  .mini-card .icon{font-size:1.8rem;margin-bottom:.5rem}
+  .mini-card h4{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700}
+  .mini-card p{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+  .placement-banner{
+    margin-top:1rem;background:linear-gradient(90deg,rgba(0,212,255,.1),rgba(124,252,94,.1));
+    border:1px solid rgba(0,212,255,.2);border-radius:12px;
+    padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;
+  }
+  .placement-banner span{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent3)}
+  .placement-banner p{font-size:.8rem;color:var(--muted)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ── SECTION COMMONS ── */
+  section{padding:6rem 5%}
+  .section-label{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.75rem;font-weight:700;letter-spacing:.12em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:1rem;
+  }
+  .section-label::before{content:'';width:20px;height:1px;background:var(--accent)}
+  h2{
+    font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);
+    font-weight:800;line-height:1.15;letter-spacing:-.02em;
+  }
+  .section-sub{color:var(--muted);max-width:540px;margin-top:.8rem;font-size:1rem}
+
+  /* ── WHY CHOOSE ── */
+  .why-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1.5rem;margin-top:3.5rem;
+  }
+  .why-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:16px;padding:1.8rem;transition:all .3s;position:relative;overflow:hidden;
+  }
+  .why-card::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(0,212,255,.04),transparent);
+    opacity:0;transition:opacity .3s;
+  }
+  .why-card:hover{border-color:rgba(0,212,255,.4);transform:translateY(-4px);box-shadow:var(--glow)}
+  .why-card:hover::after{opacity:1}
+  .why-icon{
+    width:44px;height:44px;border-radius:10px;
+    background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;margin-bottom:1.2rem;
+  }
+  .why-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.5rem}
+  .why-card p{font-size:.87rem;color:var(--muted);line-height:1.6}
+
+  /* ── COURSES ── */
+  .courses-section{background:var(--surface)}
+  .courses-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:3rem}
+  .courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .course-card{
+    background:var(--bg);border:1px solid var(--border);
+    border-radius:18px;overflow:hidden;transition:all .3s;
+  }
+  .course-card:hover{transform:translateY(-5px);border-color:rgba(0,212,255,.4);box-shadow:var(--glow)}
+  .course-thumb{
+    height:180px;display:flex;align-items:center;justify-content:center;
+    font-size:3rem;position:relative;overflow:hidden;
+  }
+  .course-thumb.ai{background:linear-gradient(135deg,#0d1a2b,#112236)}
+  .course-thumb.dm{background:linear-gradient(135deg,#1a0d2b,#2b1136)}
+  .course-thumb.cs{background:linear-gradient(135deg,#0d2b14,#113620)}
+  .course-body{padding:1.5rem}
+  .course-badge{
+    display:inline-block;padding:.2rem .7rem;border-radius:50px;
+    font-size:.7rem;font-weight:700;letter-spacing:.05em;margin-bottom:.8rem;
+  }
+  .badge-ai{background:rgba(0,212,255,.15);color:var(--accent)}
+  .badge-dm{background:rgba(255,107,53,.15);color:var(--accent2)}
+  .badge-cs{background:rgba(124,252,94,.15);color:var(--accent3)}
+  .course-body h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+  .course-meta{display:flex;gap:1rem;margin:.8rem 0;font-size:.8rem;color:var(--muted)}
+  .course-meta span{display:flex;align-items:center;gap:.3rem}
+  .course-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+  .course-footer a{
+    font-size:.85rem;font-weight:600;color:var(--accent);text-decoration:none;
+    display:flex;align-items:center;gap:.3rem;transition:gap .2s;
+  }
+  .course-footer a:hover{gap:.6rem}
+
+  /* ── HOW IT WORKS ── */
+  .steps{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:0;margin-top:4rem;position:relative;
+  }
+  .steps::before{
+    content:'';position:absolute;top:28px;left:12.5%;right:12.5%;
+    height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent);
+  }
+  .step{text-align:center;padding:0 1rem}
+  .step-num{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--surface);border:2px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;
+    color:var(--accent);margin:0 auto 1.5rem;
+    position:relative;z-index:1;transition:all .3s;
+  }
+  .step:hover .step-num{border-color:var(--accent);box-shadow:0 0 25px rgba(0,212,255,.4)}
+  .step h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.4rem}
+  .step p{font-size:.85rem;color:var(--muted)}
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section{background:var(--surface)}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+  .testimonial-card{
+    background:var(--bg);border:1px solid var(--border);
+    border-radius:16px;padding:1.8rem;position:relative;
+  }
+  .testimonial-card::before{
+    content:'"';position:absolute;top:-10px;left:1.5rem;
+    font-size:5rem;color:var(--accent);opacity:.2;font-family:'Syne',sans-serif;line-height:1;
+  }
+  .stars{color:#ffc107;font-size:.8rem;margin-bottom:1rem;letter-spacing:2px}
+  .testimonial-card p{font-size:.9rem;color:var(--muted);line-height:1.7;font-style:italic}
+  .testimonial-author{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem}
+  .author-avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),#0077ff);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:.85rem;color:#000;
+  }
+  .author-info h4{font-size:.9rem;font-weight:600}
+  .author-info p{font-size:.75rem;color:var(--muted)}
+
+  /* ── CTA ── */
+  .cta-section{
+    text-align:center;padding:7rem 5%;
+    background:radial-gradient(ellipse at center,rgba(0,212,255,.06) 0%,transparent 70%);
+    border-top:1px solid var(--border);
+  }
+  .cta-section h2{max-width:700px;margin:1rem auto}
+  .cta-section p{color:var(--muted);max-width:500px;margin:1rem auto 2.5rem}
+  .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .phone-pill{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:50px;padding:.5rem 1.2rem;font-size:.85rem;
+    color:var(--text);text-decoration:none;transition:all .25s;margin-top:1rem;
+  }
+  .phone-pill:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ── FOOTER ── */
+  footer{
+    background:var(--surface);border-top:1px solid var(--border);
+    padding:4rem 5% 2rem;
+  }
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+  .footer-brand{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+  .footer-desc{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:280px}
+  .footer-col h4{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-bottom:1.2rem;text-transform:uppercase}
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:.6rem}
+  .footer-col a{font-size:.85rem;color:var(--muted);text-decoration:none;transition:color .2s}
+  .footer-col a:hover{color:var(--text)}
+  .footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-bottom p{font-size:.8rem;color:var(--muted)}
+  .social-links{display:flex;gap:.8rem}
+  .social-link{
+    width:32px;height:32px;border-radius:8px;
+    border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+    font-size:.85rem;color:var(--muted);text-decoration:none;transition:all .2s;
+  }
+  .social-link:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ── FLOATING CALL ── */
+  .float-call{
+    position:fixed;bottom:2rem;right:2rem;z-index:200;
+    background:var(--accent);color:#000;
+    width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;text-decoration:none;
+    box-shadow:0 0 30px rgba(0,212,255,.5);
+    animation:float 3s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:7rem}
+    .hero-visual{display:none}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .steps::before{display:none}
+  }
+  @media(max-width:600px){
+    .nav-links{display:none}
+    .nav-cta{display:none}
+    .hamburger{display:flex}
+    .footer-grid{grid-template-columns:1fr}
+    .courses-header{flex-direction:column;align-items:flex-start}
+    h1{font-size:2.2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a class="logo" href="#">
+    <div class="logo-badge">VTS</div>
+    Vetri Technology
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#courses">Enroll Now</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">Home</a>
+  <a href="#courses">Courses</a>
+  <a href="#why">Why Us</a>
+  <a href="#how">How It Works</a>
+  <a href="#contact">Contact</a>
+  <a class="nav-cta" href="#courses">Enroll Now</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hbc1 hero-bg-circle"></div>
+  <div class="hbc2 hero-bg-circle"></div>
+
+  <div class="hero-content">
+    <div class="hero-label"><span></span> India's First IT Training Institute</div>
+    <h1>
+      Launch Your<br>
+      <span class="accent">Tech Career</span><br>
+      with <span class="accent2">Confidence</span>
+    </h1>
+    <p class="hero-sub">
+      Job-oriented online IT courses with real-world projects, industry-experienced mentors, and guaranteed placement support. Based in Surandai — training India, online.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#courses">Explore Courses →</a>
+      <a class="btn-secondary" href="tel:+918438164827">
+        <span>📞</span> Free Consultation
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5000+</div>
+        <div class="stat-label">Students Trained</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">85%</div>
+        <div class="stat-label">Placement Rate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Student Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="card-grid">
+        <div class="mini-card">
+          <div class="icon">🤖</div>
+          <h4>AI & Python</h4>
+          <p>Fullstack Dev</p>
+        </div>
+        <div class="mini-card">
+          <div class="icon">📱</div>
+          <h4>Digital Mktg</h4>
+          <p>AI-Powered</p>
+        </div>
+        <div class="mini-card">
+          <div class="icon">🔐</div>
+          <h4>Cyber Security</h4>
+          <p>Ethical Hacking</p>
+        </div>
+        <div class="mini-card">
+          <div class="icon">🎨</div>
+          <h4>UI/UX Design</h4>
+          <p>Portfolio Ready</p>
+        </div>
+      </div>
+      <div class="placement-banner">
+        <div>
+          <p style="font-size:.75rem;color:var(--muted)">Our Promise</p>
+          <span>100%</span>
+        </div>
+        <div style="text-align:right">
+          <p style="font-size:.9rem;font-weight:600">Placement Support</p>
+          <p style="font-size:.75rem;color:var(--muted)">Guaranteed job assistance</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY CHOOSE ── -->
+<section id="why">
+  <div class="section-label">Our Edge</div>
+  <h2>Why Students Choose VTS</h2>
+  <p class="section-sub">We combine real startup experience with structured training — so you learn by doing, not just watching.</p>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">👨‍💼</div>
+      <h3>Industry-Experienced Trainers</h3>
+      <p>Learn from professionals with 10+ years of real-world industry experience who've shipped actual products.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🎯</div>
+      <h3>Live Interactive Classes</h3>
+      <p>Real-time discussions, instant doubt resolution, and collaborative problem-solving — not passive video watching.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💼</div>
+      <h3>Practical Learning</h3>
+      <p>Work on real client projects from our IT startup. Build a portfolio that actually gets you hired.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🚀</div>
+      <h3>Career-Focused Content</h3>
+      <p>Course curriculum aligned with current industry requirements, updated each semester based on hiring trends.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🤝</div>
+      <h3>Personalized Mentorship</h3>
+      <p>1-on-1 guidance, resume reviews, mock interviews, and continuous support throughout your learning journey.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🏆</div>
+      <h3>Industry Certification</h3>
+      <p>Receive recognized certifications upon completion that hiring managers actually look for on resumes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── COURSES ── -->
+<section class="courses-section" id="courses">
+  <div class="courses-header">
+    <div>
+      <div class="section-label">What We Teach</div>
+      <h2>Popular Courses</h2>
+      <p class="section-sub">Industry-aligned programs designed to make you job-ready fast.</p>
+    </div>
+    <a class="btn-secondary" href="#contact" style="white-space:nowrap">View All Courses →</a>
+  </div>
+
+  <div class="courses-grid">
+    <!-- Course 1 -->
+    <div class="course-card reveal">
+      <div class="course-thumb ai">🤖</div>
+      <div class="course-body">
+        <span class="course-badge badge-ai">Most Popular</span>
+        <h3>AI Python Fullstack Development</h3>
+        <p style="font-size:.85rem;color:var(--muted)">Master modern web development with AI tools, Django, React, and deployment.</p>
+        <div class="course-meta">
+          <span>⏱ 6 Months</span>
+          <span>📈 Beginner to Advance</span>
+        </div>
+        <div class="course-footer">
+          <a href="#contact">Enroll Now <span>→</span></a>
+          <span style="font-size:.8rem;color:var(--accent3);font-weight:600">✓ Placement Support</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course 2 -->
+    <div class="course-card reveal">
+      <div class="course-thumb dm">📱</div>
+      <div class="course-body">
+        <span class="course-badge badge-dm">High Demand</span>
+        <h3>AI Digital Marketing</h3>
+        <p style="font-size:.85rem;color:var(--muted)">Learn SEO, paid advertising, content marketing, and AI-powered analytics.</p>
+        <div class="course-meta">
+          <span>⏱ 3 Months</span>
+          <span>📈 Beginner to Advance</span>
+        </div>
+        <div class="course-footer">
+          <a href="#contact">Enroll Now <span>→</span></a>
+          <span style="font-size:.8rem;color:var(--accent3);font-weight:600">✓ Placement Support</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course 3 -->
+    <div class="course-card reveal">
+      <div class="course-thumb cs">🔐</div>
+      <div class="course-body">
+        <span class="course-badge badge-cs">Fast Track</span>
+        <h3>Cyber Security</h3>
+        <p style="font-size:.85rem;color:var(--muted)">Ethical hacking, network security, penetration testing, and SOC skills.</p>
+        <div class="course-meta">
+          <span>⏱ 3 Months</span>
+          <span>📈 Beginner to Advance</span>
+        </div>
+        <div class="course-footer">
+          <a href="#contact">Enroll Now <span>→</span></a>
+          <span style="font-size:.8rem;color:var(--accent3);font-weight:600">✓ Placement Support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how">
+  <div style="text-align:center;max-width:600px;margin:0 auto">
+    <div class="section-label">The Process</div>
+    <h2>From Beginner to Job-Ready in 4 Steps</h2>
+    <p class="section-sub" style="margin:0 auto">Our proven journey transforms you into an industry-ready professional.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3>Register</h3>
+      <p>Choose your course and sign up easily online or in person at our Surandai centre.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h3>Attend</h3>
+      <p>Join live interactive sessions with expert trainers and a supportive peer community.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h3>Practice</h3>
+      <p>Complete real-world tasks on actual client projects and build a strong portfolio.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h3>Get Placed</h3>
+      <p>Receive your certification, resume support, and direct placement assistance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section">
+  <div class="section-label">Student Stories</div>
+  <h2>Hear from Our Learners</h2>
+  <p class="section-sub">Real students, real results — see how VTS transformed their careers.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>The live sessions were incredible. I got a job within 2 months of finishing the fullstack course. The trainers genuinely care about your progress.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">T</div>
+        <div class="author-info">
+          <h4>Thilagavathi</h4>
+          <p>Java Full Stack Developer</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>VTS gave me more than just skills — they helped me build confidence. The mock interviews and resume support made all the difference.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div class="author-info">
+          <h4>Mohan</h4>
+          <p>Front End Developer</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>As a complete beginner, I was nervous. But the step-by-step approach and patient mentors made learning UI/UX design feel natural and fun.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">P</div>
+        <div class="author-info">
+          <h4>Ravi Priya</h4>
+          <p>UI/UX Designer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="contact">
+  <div class="section-label">Start Today</div>
+  <h2>Ready to Transform Your Career?</h2>
+  <p>Get expert guidance, structured training, and real-world skills that put you ahead of the competition.</p>
+  <div class="cta-btns">
+    <a class="btn-primary" href="tel:+918438164827">Get Free Consultation</a>
+    <a class="btn-secondary" href="mailto:info@vetritechnologysolutions.in">Send Enquiry</a>
+  </div>
+  <br>
+  <a class="phone-pill" href="tel:+918438164827">📞 +91-8438164827</a>
+  <p style="margin-top:1rem;font-size:.8rem;color:var(--muted)">📍 Surandai Bus Stand Backside, Surandai, Tenkasi – 627 859</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="logo-badge">VTS</div>
+        Vetri Technology Solutions
+      </div>
+      <p class="footer-desc">India's first IT training institute with 100% placement support. Established 2021, based in Surandai.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#why">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#courses">AI Python Fullstack</a></li>
+        <li><a href="#courses">Digital Marketing</a></li>
+        <li><a href="#courses">Cyber Security</a></li>
+        <li><a href="#courses">UI/UX Design</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Vetri Technology Solutions. All Rights Reserved.</p>
+    <div class="social-links">
+      <a class="social-link" href="#">in</a>
+      <a class="social-link" href="#">tw</a>
+      <a class="social-link" href="#">yt</a>
+      <a class="social-link" href="#">ig</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FLOATING CTA ── -->
+<a class="float-call" href="tel:+918438164827" title="Call us">📞</a>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.background = window.scrollY > 50
+      ? 'rgba(6,12,20,0.98)'
+      : 'rgba(6,12,20,0.85)';
+  });
+
+  // Animated counter
+  function animateCounter(el, target, suffix='') {
+    let current = 0;
+    const step = target / 60;
+    const update = () => {
+      current = Math.min(current + step, target);
+      el.textContent = (Number.isInteger(target)
+        ? Math.floor(current)
+        : current.toFixed(1)) + suffix;
+      if (current < target) requestAnimationFrame(update);
+    };
+    update();
+  }
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.stat-num');
+        nums.forEach(n => {
+          const text = n.textContent;
+          if (text.includes('8+')) { n.textContent='0+'; animateCounter(n, 8, '+'); }
+          if (text.includes('5000+')) { n.textContent='0+'; animateCounter(n, 5000, '+'); }
+          if (text.includes('85%')) { n.textContent='0%'; animateCounter(n, 85, '%'); }
+        });
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.5});
+  const heroStats = document.querySelector('.hero-stats');
+  if (heroStats) statsObserver.observe(heroStats);
+</script>
+</body>
+</html>

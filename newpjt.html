@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+        .header{
+            display: flex;
+            position: relative;
+           
+        }
+        .head{
+            color: red;
+        }
+       .co{
+         position: absolute;
+    top: 10px;      /* adjust up/down */
+    right: 20px;    /* move to right side */
+    color: black;   /* optional (like overlay style) */
+    margin: 0;
+       }
+      .nav1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(133, 67, 215);
+    color: white;
+    padding: 14px 20px;
+    /* width: 100%; */
+    flex-wrap: wrap;
+    gap: 6px;
+    object-fit: cover;
+  }
+
+  .word {
+    font-size: 18px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(-15px);
+    animation: fadeDown 0.4s ease forwards;
+    display: inline-block;
+  }
+
+  @keyframes fadeDown {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+ .navbar {
+  margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #7b2cbf;
+    padding: 10px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Logo */
+.logo img {
+    width: 70px;
+    border-radius: 50%;
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 30px;
+    padding: 8px 15px;
+    width: 350px;
+}
+
+.search-box i {
+    color: gray;
+    margin-right: 10px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+}
+
+/* Menu */
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+.menu li {
+    cursor: pointer;
+}
+
+.menu .active {
+    color: orange;
+}
+
+/* Button */
+.enroll-btn {
+    background: orange;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.enroll-btn:hover {
+    background: darkorange;
+}
+
+.bgi{
+    background-image: url(bg4.jfif);
+    background-size: cover;        /* Makes image fill full screen */
+    background-position: center;   /* Center the image */
+    background-repeat: no-repeat;  /* Prevent repeating */
+    height: 100vh;                 /* Full screen height */
+    margin: 0;
+
+    display: flex;
+    justify-content: center;   /* center horizontally */
+    align-items: center; 
+    
+}
+.overlay-box {
+    background: rgba(0, 0, 0, 0.6);  /* transparency */
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 500px;
+    padding-left:80px ;
+  
+    margin-left: 80px;
+}
+
+/* Heading */
+.overlay-box h2 {
+    margin-bottom: 15px;
+}
+
+/* Paragraph */
+.overlay-box p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+.btn1 {
+    background: orange;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.btn2 {
+    background: white;
+    color: black;
+    border: 2px solid orange;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* BLUE BOX */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #2f6fd6; /* blue color */
+    color: white;
+
+    padding: 25px 40px;
+    border-radius: 20px;
+
+    width: 80%;
+    margin: auto;
+    margin-top: -70px; /* pull up over image */
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* EACH ITEM */
+.item {
+    text-align: center;
+    flex: 1;
+}
+
+/* NUMBERS */
+.item h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+/* TEXT */
+.item p {
+    font-size: 14px;
+}
+
+/* DIVIDER LINE */
+.item:not(:last-child) {
+    border-right: 1px solid rgba(255,255,255,0.3);
+}
+.why {
+    display: flex;
+    gap: 50px;
+    padding: 60px;
+    align-items: center;
+}
+
+/* LEFT SIDE */
+.left {
+    position: relative;
+}
+
+.left img {
+    width: 400px;
+    border-radius: 20px;
+}
+
+/* Overlay Card */
+.card {
+    position: absolute;
+    bottom: -30px;
+    right: -40px;
+    background: #eee;
+    padding: 20px;
+    width: 250px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* RIGHT SIDE */
+.right {
+    max-width: 500px;
+}
+
+.right h2 {
+    margin-bottom: 20px;
+}
+
+.right p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* Button */
+.right button {
+    padding: 10px 20px;
+    border: 2px solid orange;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.box h3,p{
+    text-align: center;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.grid{
+    /* width: 300px;
+    height:300px ;
+    background-color: lavender;
+    border-color: lightgreen; */
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+.boxes{
+       background: #e9e2f5;  /* light purple */
+    padding: 30px 20px;
+    border-radius: 20px;
+    position: relative;
+    transition: 0.3s;
+}
+.grid img{
+    width: 100px;
+    margin: 60px;
+    margin-right: 30px;
+}
+.grid h3,h5{
+    text-align: center;
+    padding-right: 40px;
+    inline-size: 1.4;
+}
+.boxes:hover {
+    transform: translateY(-10px);
+}
+.courses {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.courses h2 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: gray;
+    margin-bottom: 40px;
+}
+
+/* GRID */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* CARD */
+.course-card {
+    border: 2px solid purple;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: left;
+    transition: 0.3s;
+    background: #fff;
+}
+
+/* IMAGE */
+.course-card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+/* TITLE */
+.course-card h3 {
+    color: purple;
+    margin-bottom: 10px;
+}
+
+/* DURATION */
+.duration {
+    color: orange;
+    font-weight: bold;
+}
+
+/* DESCRIPTION */
+.desc {
+    color: gray;
+    margin: 10px 0 20px;
+}
+
+/* BUTTONS */
+.btns {
+    display: flex;
+    justify-content: space-between;
+}
+
+.view {
+    padding: 10px 15px;
+    border: 2px solid orange;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.enroll {
+    padding: 10px 15px;
+    background: orange;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* HOVER */
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+
+/* Footer Background */
+.footer {
+  background: linear-gradient(to right, #6a11cb, #8e2de2);
+  color: white;
+  padding: 50px 20px 20px;
+}
+
+/* Grid Layout */
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* Logo */
+.logo {
+  width: 100px;
+  margin-bottom: 15px;
+}
+
+/* Headings */
+.footer-box h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* Lists */
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-box ul li {
+  margin: 8px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer-box ul li:hover {
+  color: #ffd700;
+}
+
+/* Text */
+.footer-box p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+/* Social Icons */
+.social-icons i {
+  margin-right: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social-icons i:hover {
+  color: #ffd700;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 15px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+    <h3>Welcome to</h3>
+    <h2 class="head">VETRI TECHNOLOGY SOLUTION</h2>
+    <h3 class="co">📞 +91-8438164827</h3></div>
+    <div class="nav1" id="nav1"></div>
+
+<script>
+  const text = "India's First IT Training Institute With 100% Placement";
+  const words = text.split(" ");
+
+  const nav = document.getElementById('nav1');
+
+  words.forEach((word, i) => {
+    const span = document.createElement('span');
+    span.classList.add('word');
+    span.textContent = word;
+    span.style.animationDelay = (i * 0.15) + 's';
+    nav.appendChild(span);
+  });
+</script>
+ <div class="navbar">
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="vtslogo.jpg" alt="logo">
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="Search courses or categories...">
+    </div>
+
+    <!-- Menu -->
+    <ul class="menu">
+        <li class="active">Home</li>
+        <li>Courses</li>
+        <li>About Us</li>
+        <li>Contact Us</li>
+    </ul>
+
+    <!-- Button -->
+    <button class="enroll-btn">Enroll Now</button>
+   
+</div>
+ <div class="bgi">
+     <div class="overlay-box">
+        <h2>Job-Oriented Online IT Courses with Placement Support</h2>
+        <p>
+            This platform is designed for learners who want to build practical IT skills through structured training programs.
+        </p>
+   <button class="btn1">View Training Program</button>
+        <button class="btn2">Free Consultation</button>
+</div></div>
+<div class="stats">
+    <div class="item">
+        <h2>8+</h2>
+        <p>Years of Excellence</p>
+    </div>
+
+    <div class="item">
+        <h2>5000+</h2>
+        <p>Students Trained</p>
+    </div>
+
+    <div class="item">
+        <h2>85%</h2>
+        <p>Placement Rate</p>
+    </div>
+
+    <div class="item">
+        <h2>4.8/5</h2>
+        <p>Student Satisfaction</p>
+    </div>
+</div>
+<section class="why">
+    
+    <!-- Left Side -->
+    <div class="left">
+        <img src="bg.jfif" alt="team">
+
+        <div class="card">
+            <h3>Established in 2021</h3>
+            <p>
+                Specializing in IT training, placement, and custom software development.
+            </p>
+        </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="right">
+        <h2>Why Choose Our Training Programs</h2>
+        <p>
+            We are a training centre that helps students learn IT skills. 
+            We also have our own IT startup where real software work is done.
+        </p>
+
+        <button>Learn More</button>
+    </div>
+
+</section>
+<section>
+<div class="box">
+    <h3>How Our Training Works</h3>
+    <p>Follow our proven 4-step journey to transform from a beginner into an industry-ready tech <br>professional.</p>
+</div>
+<div class="grid">
+    <div class="boxes">
+    <img src="bg2.jfif">
+    <h3>Register</h3>
+    <h5>Choose your desired course and <br>sign up easily online.</h5>
+</div>
+ <div class="boxes">
+            <img src="bg2.jfif" alt="">
+            <h3 class="highlight">Attend</h3>
+            <p>Join live interactive training sessions with experts.</p>
+        </div>
+         <div class="boxes">
+            <img src="bg3.jfif" alt="">
+            <h3>Practice</h3>
+            <p>Complete real-world tasks and build your portfolio.</p>
+        </div>
+
+        <div class="boxes">
+            <img src="bg4.jfif" alt="">
+            <h3>Certificate</h3>
+            <p>Get officially certified and ready for the industry.</p>
+        </div>
+</div>
+</section>
+<section class="courses">
+
+    <h2>Explore Our Popular Online Courses</h2>
+    <p class="subtitle">Choose from our most popular industry-aligned programs</p>
+
+    <div class="course-grid">
+
+        <!-- CARD 1 -->
+        <div class="course-card">
+            <img src="c1.png" alt="">
+
+            <h3>AI PYTHON FULLSTACK DEVELOPMENT</h3>
+
+            <p class="duration">📅 6 Months</p>
+            <p>✔ Beginner to Advance</p>
+            <p class="desc">Master modern web development</p>
+
+            <div class="btns">
+                <button class="view">View Details</button>
+                <button class="enroll">Enroll Now</button>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="course-card">
+            <img src="c2.png" alt="">
+
+            <h3>AI DIGITAL MARKETING</h3>
+
+            <p class="duration">📅 3 Months</p>
+            <p>✔ Beginner to Advance</p>
+            <p class="desc">Learn SEO and digital advertising</p>
+
+            <div class="btns">
+                <button class="view">View Details</button>
+                <button class="enroll">Enroll Now</button>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="course-card">
+            <img src="c3.webp" alt="">
+
+            <h3>CYBER SECURITY</h3>
+
+            <p class="duration">📅 3 Months</p>
+            <p>✔ Beginner to Advance</p>
+            <p class="desc">Learn security and ethical hacking</p>
+
+            <div class="btns">
+                <button class="view">View Details</button>
+                <button class="enroll">Enroll Now</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo + Address -->
+    <div class="footer-box">
+      <img src="vtslogo.jpg" class="logo">
+
+      <h3>Address</h3>
+      <p>SURANDAI BUS STAND BACKSIDE, SURANDAI</p>
+      <p>TENKASI - 627 859</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Courses</li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-box">
+      <h3>Support</h3>
+      <ul>
+        <li>Terms & Conditions</li>
+        <li>Privacy Policy</li>
+      </ul>
+    </div>
+
+    <!-- Network -->
+    <div class="footer-box">
+      <h3>Our Network</h3>
+      <ul>
+        <li>Vetri Technology Solution (VTS)</li>
+        <li>Vetri IT System (VIS)</li>
+        <li>Vetri Consultancy Services (VCS)</li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <!-- <div class="footer-box">
+      <h3>Get In Touch</h3>
+      <p><strong>Call:</strong></p> -->
+
+      <!-- <h4>Follow Us</h4>
+      <div class="social-icons">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div> -->
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    © 2026 All Rights Reserved By DITRP
+  </div>
+</footer>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</body>
+</html>
